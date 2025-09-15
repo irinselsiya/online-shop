@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% block body %}
+<h1>Your Cart</h1>
+{% if items %}
+  <ul>
+  {% for it in items %}
+    <li>{{ it.product.name }} — Qty: {{it.quantity}} — ₹{{ it.line_total/100 }}</li>
+  {% endfor %}
+  </ul>
+  <p>Total: {{ total_cents/100 }}</p>
+  <button id="checkout">Checkout with Card</button>
+  <script>
+    document.getElementById('checkout').addEventListener('click', async () => {
+      const res = await fetch("{{ url_for('create_checkout_session') }}", {method: 'POST'});
+      const data = await res.json();
+      if (data.url) {
+        window.location = data.url;
+      } else {
+        alert('Error creating checkout session');
+      }
+    });
+  </script>
+{% else %}
+  <p>Cart is empty</p>
+{% endif %}
+{% endblock %}

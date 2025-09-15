@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block body %}
+<h1>Products</h1>
+<ul>
+  {% for p in products %}
+  <li>
+    <a href="{{ url_for('product_detail', product_id=p.id) }}">{{ p.name }}</a> — {{ p.price_cents/100 }} {{ p.currency.upper() }}
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
